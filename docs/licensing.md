@@ -24,13 +24,14 @@ This guide is for customers who run SnapShield. It explains the Community and En
 - Per-share exclusion rules and IP/user allowlists.
 - Fire drills.
 - 30 days of resolved event history.
+- Historical recovery search over the last 30 days.
 - Community support (the [45HomeLab Forum](https://forum.45homelab.com/) and documentation).
 
 ### Added by Enterprise
 
 - Multiple protected servers and clusters, each with its own license.
 - Resolved event history beyond 30 days.
-- Historical recovery search across your full history. Ordinary restore of a visible event is free in both editions.
+- Historical recovery search further back than 30 days, across your full history. Ordinary restore of a visible event is free in both editions.
 - Multiple admin users. In Community only the primary admin can sign in to the dashboard.
 - Central management in the [Control Panel](control-panel.md), with role-based access, an audit log and CSV exports.
 - 45Drives services (paid Enterprise only, not trials): initial configuration, analysis and tuning, guided fire drills, and file restore by the 45Drives team.
@@ -38,7 +39,7 @@ This guide is for customers who run SnapShield. It explains the Community and En
 ### What happens in Community
 
 - Protection, detection, blocking, recovery of visible events, email, exclusions, allowlists and fire drills keep working.
-- Historical recovery search is not available.
+- Historical recovery search covers the last 30 days. To search further back, add an Enterprise license or trial.
 - Resolved events are shown for a rolling 30 days.
 - Only the primary admin can sign in. Other admin accounts, and their open sessions, are suspended until Enterprise is active again. If no admin is marked as primary, the oldest active admin account is treated as primary.
 
