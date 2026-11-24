@@ -98,6 +98,33 @@ Work through these after your first sign-in. All of them are in **Settings** unl
 7. **Run a fire drill.** Use **Test Bench** to simulate ransomware safely and confirm detection works end to end.
 8. **Check your license.** New servers run the free Community edition. See [Licensing](licensing.md) to apply an Enterprise trial or subscription.
 
+## Protection checklist
+
+Running services and a working dashboard are not proof that your data is
+protected. Before putting a server into production:
+
+- Confirm that every intended share loads the SnapShield module. Preserve any
+	other required VFS modules when editing the share's configuration; see
+	[Connecting Samba](connecting-samba.md).
+- Confirm that snapshots exist for each protected dataset or filesystem,
+	scheduled snapshots are being created, and their names match the format in
+	SnapShield's settings.
+- Check the event action: **ban** enables automatic blocking; **report** only
+	reports detections. If you start in report mode to tune false positives,
+	repeat the blocking test after switching to ban mode.
+- On a disposable share, verify that file activity reaches SnapShield, a
+	[fire drill](fire-drills.md) produces a detection, and the test client is
+	blocked when ban mode is selected. Do not use live ransomware or production
+	data for testing.
+- Verify that you can [restore a test file](restoring-files.md) from a known-good
+	snapshot, then resolve the test event and remove any test ban.
+- If email alerts are enabled, confirm that a test detection delivers an alert.
+- Reboot and confirm that services, Samba module configuration, file activity
+	reporting and scheduled snapshots still work.
+- For Enterprise, verify the server's tier and expiry on **License**. Community
+	requires no license file. A successful license import does not replace the
+	protection checks above.
+
 ## Next steps
 
 - [Dashboard guide](dashboard.md)

@@ -62,6 +62,11 @@ Rules that apply to every license:
 
 There is no public sign-up. Your 45Drives contact creates your customer account and gives you the portal address, a username and an initial password.
 
+The customer portal is
+[license.snapshield.45drives.com](https://license.snapshield.45drives.com/#/customer/login).
+Use the full link, including `/#/customer/login`, to open the customer rather
+than staff sign-in page.
+
 Sign in on the **Customer sign in** page. If you were given a temporary password, you must choose a new one first: 12 or more characters. Changing your password signs out your other sessions.
 
 ## Apply a license to a server

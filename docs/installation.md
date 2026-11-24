@@ -6,6 +6,9 @@ This guide is for administrators installing SnapShield on a Samba file server, a
 
 - A server running **Rocky Linux / RHEL / AlmaLinux 8 or 9**, or **Ubuntu 20.04 or 22.04** (x86_64).
 - Root or `sudo` access, and an account that can sign in to Cockpit as an administrator.
+- Non-interactive sudo for each non-root account used by the setup wizard on
+  its target hosts, including this server. Cockpit's **Administrative access**
+  does not pass a sudo password to Ansible; see [setup privileges](#setup-privileges).
 - Internet access to `repo.45drives.com`.
 - The Samba shares you want to protect, on storage that takes regular snapshots (see [Getting started](getting-started.md)).
 
@@ -61,6 +64,27 @@ Running the script again is safe; it rewrites the same files.
 
 ## Step 2: Run the setup wizard
 
+### Setup privileges
+
+The wizard runs Ansible as the signed-in Cockpit user. Each target account must
+be root or able to use sudo without a password prompt. This applies to local
+targets as well as remote hosts. Remote targets also need working SSH
+authentication and verified host keys, and their own package repository setup.
+
+Before opening the wizard, run this as the non-root account that will perform
+setup, not from an already elevated root shell:
+
+```bash
+sudo -n true
+```
+
+It should exit successfully without prompting. Run the same check on each remote
+target using its SSH login account. If it fails, ask your host administrator to
+configure an approved sudo policy for installation before continuing. Turning
+on Cockpit's **Administrative access** alone does not satisfy this requirement.
+
+### Open the wizard
+
 1. Open `https://<your-server>:9090` and sign in with an administrator account. Your browser will warn about Cockpit's self-signed certificate the first time; that is expected.
 2. If the top of the page says **Limited access**, click it and turn on **Administrative access**. The wizard needs it to install packages and write configuration.
 3. Choose **Snapshield Dashboard** in the menu. On a new server, the setup wizard opens.
@@ -92,6 +116,11 @@ systemctl --no-pager status 'snapshield*'
 ```
 
 All services should be `active (running)`. Then [connect your Samba shares](connecting-samba.md) and continue with [Getting started](getting-started.md). SnapShield doesn't protect a share until the share loads the SnapShield module and snapshots are being taken.
+
+A **Ready** result confirms that deployment completed; it does not verify
+protection of your data. Complete the [protection checklist](getting-started.md#protection-checklist)
+before using production data. The installer does not add the Samba module to
+your shares or schedule snapshots.
 
 ## Manual repository setup
 
